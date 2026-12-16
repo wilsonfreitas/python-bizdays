@@ -180,11 +180,11 @@ def normalize_ref(ref: object) -> NormalizedRef:
     if isinstance(ref, np.datetime64):
         if np.isnat(ref):
             raise ValueError("Invalid getdate ref: NaT")
-        unit = np.datetime_data(ref.dtype)[0]
+        unit, step = np.datetime_data(ref.dtype)
         if unit == "Y":
-            return NormalizedRef("year", year=int(ref.astype(int)) + 1970)
+            return NormalizedRef("year", year=int(ref.astype(int)) * step + 1970)
         if unit == "M":
-            months = int(ref.astype(int))
+            months = int(ref.astype(int)) * step
             return NormalizedRef("month", year=months // 12 + 1970, month=months % 12 + 1)
         return NormalizedRef("date", date=_date_ref(ref))
     raise ValueError(f"Invalid getdate ref: {ref!r}")

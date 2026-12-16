@@ -216,6 +216,16 @@ def test_getdate_datetime64_period_refs(anbima):
         anbima.getdate("first bizday", np.datetime64("2002-01-03", "W"))
 
 
+def test_getdate_scaled_month_ref(actual):
+    ref = np.datetime64("2024-04", "3M")
+    assert actual.getdate("first bizday", ref) == np.datetime64("2024-04-01")
+
+
+def test_getdate_scaled_year_refs(actual):
+    refs = np.array(["2022", "2024"], dtype="datetime64[2Y]")
+    assert actual.getdate("last day", refs).astype(str).tolist() == ["2022-12-31", "2024-12-31"]
+
+
 def test_getdate_date_ref_wall_clock(anbima):
     assert anbima.getdate("next wed", "2021-02-10T23:30-03:00") == np.datetime64("2021-02-17")
     ref = pd.Timestamp("2021-02-10 23:30", tz="America/Sao_Paulo")
